@@ -1,9 +1,152 @@
-<h1>{{ question.question_text }}</h1>
+{% load static %}
 
-<ul>
-{% for choice in question.choice_set.all %}
-    <li>{{ choice.choice_text }} -- {{ choice.votes }} vote{{ choice.votes|pluralize }}</li>
-{% endfor %}
-</ul>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Results</title>
 
-<a href="{% url 'polls:detail' question.id %}">Vote again?</a>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Background */
+        body {
+            background: linear-gradient(to right, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Main card */
+        .container {
+            background: white;
+            width: 90%;
+            max-width: 650px;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        /* Title */
+        .title {
+            font-size: 24px;
+            margin-bottom: 25px;
+            color: #333;
+            text-align: center;
+        }
+
+        /* Result list */
+        .result-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .result-item {
+            background: #f1f3f5;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .choice-text {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .vote-count {
+            background: #007bff;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        /* Buttons */
+        .btn-group {
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            margin: 5px;
+            padding: 10px 20px;
+            background: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #1e7e34;
+        }
+
+        .btn.secondary {
+            background: #6c757d;
+        }
+
+        .btn.secondary:hover {
+            background: #545b62;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2 class="title">
+        📊 Results: {{ question.question_text }}
+    </h2>
+
+    <ul class="result-list">
+
+        {% for choice in question.choice_set.all %}
+            <li class="result-item">
+
+                <span class="choice-text">
+                    {{ choice.choice_text }}
+                </span>
+
+                <span class="vote-count">
+                    {{ choice.votes }} vote{{ choice.votes|pluralize }}
+                </span>
+
+            </li>
+        {% endfor %}
+
+    </ul>
+
+    <div class="btn-group">
+
+        <a href="{% url 'polls:detail' question.id %}" class="btn">
+            🔁 Vote Again
+        </a>
+
+        <a href="{% url 'polls:index' %}" class="btn secondary">
+            🏠 Home
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
